@@ -1,0 +1,23 @@
+---
+# Trivy Configuration File (trivy.yaml)
+# Documentation: https://aquasecurity.github.io/trivy/latest/docs/references/configuration/cli/
+
+# Minimum severity levels to report
+severity:
+  - CRITICAL
+  - HIGH
+
+# Scanners to run during filesystem scans
+scanners:
+  - vuln
+  - misconfig
+  - secret
+  - license
+
+# Ignore file with accepted findings (top-level key; Trivy ignores it under "vulnerability:").
+# The file must exist, even if empty: Trivy stops with "ignore file not found" otherwise.
+ignorefile: .trivyignore
+
+# Exit code for manual `trivy` runs when findings match the severities above.
+# The cabumtain-hook trivy hooks always pass --exit-code 1, so pre-commit and CI block regardless.
+exit-code: 1

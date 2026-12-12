@@ -6,7 +6,25 @@ name: CI
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  ci:
-    uses: bumuellp/lights-camera-bum-action/.github/workflows/ci.yml@87c0c08107ec5c764ee08908b0d10653a4dd4872 # v1.19.0
+  pre-commit:
+    uses: bumuellp/lights-camera-bum-action/.github/workflows/ci.yml@c492c106db70bdf90ca02a1ad39c9470ae817ab9 # v1.20.0
+
+  node-ci:
+    uses: bumuellp/lights-camera-bum-action/.github/workflows/node-ci.yml@c492c106db70bdf90ca02a1ad39c9470ae817ab9 # v1.20.0
+    with:
+      run-lint: true
+
+  deploy:
+    needs: [pre-commit, node-ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: bumuellp/lights-camera-bum-action/.github/workflows/deploy-pages.yml@c492c106db70bdf90ca02a1ad39c9470ae817ab9 # v1.20.0

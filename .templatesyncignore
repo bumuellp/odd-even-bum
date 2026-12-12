@@ -7,6 +7,9 @@ LICENSE
 .gitignore
 .gitattributes
 
+# Project CI: adds Node CI and the GitHub Pages deployment to the template's pre-commit job
+.github/workflows/ci.yml
+
 # Quality gates & scanners (repositories have language-specific linters and configurations)
 .pre-commit-config.yaml
 trivy.yaml
